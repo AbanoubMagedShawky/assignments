@@ -61,33 +61,26 @@ import 'dart:io';
 void main() {
   stdout.write('Enter a number: ');
 
-  try {
-    int number = int.parse(stdin.readLineSync()!);
+  int? n = int.tryParse(stdin.readLineSync()!);
 
-    if (number < 1) {
-      print('Invalid input! Please enter a positive integer.');
-      return;
-    }
-
-    stdout.write('The odd numbers are : ');
-
-    for (int i = 0; i < number; i++) {
-      stdout.write('${2 * i + 1} ');
-    }
-
-    int sum = calculateSum(number);
-
-    print('\nThe Sum of Odd Natural Numbers up to $number terms: $sum');
-  } catch (e) {
+  if (n == null || n < 1) {
     print('Invalid input! Please enter a positive integer.');
+    return;
   }
+
+  int sum = calculateOddNumbers(n);
+
+  print('\nThe Sum of Odd Natural Numbers up to $n terms: $sum');
 }
 
-int calculateSum(int number) {
+int calculateOddNumbers(int n) {
   int sum = 0;
 
-  for (int i = 0; i < number; i++) {
-    sum += 2 * i + 1;
+  stdout.write('The odd numbers are: ');
+
+  for (int i = 1; i <= 2 * n - 1; i += 2) {
+    stdout.write('$i ');
+    sum += i;
   }
 
   return sum;

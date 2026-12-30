@@ -1,21 +1,21 @@
 import 'dart:io';
 
-//
 // void main() {
-//   print('Enter a number:');
+//   stdout.write('Enter number: ');
+//
 //   int number = int.parse(stdin.readLineSync()!);
 //
-//   int reversed = 0;
+//   String reversedNumber = '';
 //
 //   while (number > 0) {
-//     int digit = number % 10;
+//     int lastDigit = number % 10;
 //
-//     reversed = (reversed * 10) + digit;
+//     reversedNumber += lastDigit.toString();
 //
-//     number = number ~/ 10;
+//     number ~/= 10;
 //   }
 //
-//   print(reversed);
+//   print(reversedNumber);
 // }
 
 //=================================
