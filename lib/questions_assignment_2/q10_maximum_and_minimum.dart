@@ -80,9 +80,7 @@ void findMinAndMax(List<int> numbers) {
   for (int number in numbers) {
     if (number > max) {
       max = number;
-    }
-
-    if (number < min) {
+    } else if (number < min) {
       min = number;
     }
   }

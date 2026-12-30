@@ -24,7 +24,7 @@ import 'dart:io';
 void main() {
   int number = readNumber();
 
-  int reversed = reverseNumber(number);
+  String reversed = reverseNumber(number);
 
   print('Reversed number: $reversed');
 }
@@ -42,13 +42,13 @@ int readNumber() {
   }
 }
 
-int reverseNumber(int number) {
-  int reversed = 0;
+String reverseNumber(int number) {
+  String reversed = '';
 
   while (number > 0) {
     int digit = number % 10;
 
-    reversed = (reversed * 10) + digit;
+    reversed += digit.toString();
 
     number = number ~/ 10;
   }
